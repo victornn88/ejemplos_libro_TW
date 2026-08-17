@@ -1,0 +1,74 @@
+<!DOCTYPE html> 
+<html xmlns="http://www.w3.org/1999/xhtml" 
+      xmlns:h="http://java.sun.com/jsf/html" 
+      xmlns:f="http://java.sun.com/jsf/core" 
+      xmlns:ui="http://java.sun.com/jsf/facelets"> 
+    <ui:composition template="_template.xhtml"> 
+        <ui:define name="style"> 
+            label 
+            { 
+                display:inline-block; 
+                width:200px; 
+                text-align:right; 
+                margin:5px 
+            } 
+            .labelTop 
+            { 
+                vertical-align:top 
+            } 
+            .zonaEntradaDatos 
+            { 
+                width:150px; 
+            } 
+            input[type=submit] 
+            { 
+                margin-left:210px; 
+            } 
+        </ui:define> 
+        <ui:define name="title"> 
+            Agregar un  deporte 
+        </ui:define> 
+        <ui:define name="content"> 
+            <h:form> 
+                <div>
+	                <h:outputLabel for="nombre" value="#{msgs['deporte.label.nombre']}"><!-- Nombre:--></h:outputLabel> 
+	                <h:inputText id="nombre" maxlength="30" value="#{deporteMB.nuevoDeporte.nombre}" styleClass="zonaEntradaDatos"
+	                				_validatorMensaje_="El nombre es obligatorio">
+						<!--<f:validateRequired></f:validateRequired> -->
+						<f:validator validatorId="ObligatorioValidator"></f:validator>
+	                </h:inputText> 
+                </div> 
+                
+                <div>
+                <h:outputLabel for="terrenos" value="#{msgs['deporte.label.terrenos']}" styleClass="labelTop"><!--Terrenos : --></h:outputLabel> 
+                <h:selectManyListbox id="terrenos" value="#{deporteMB.nuevoDeporte.terrenosCompatibles}" styleClass="zonaEntradaDatos" converter="TerrenoConverter"
+                					validatorMensaje="#{msgs['deporte.error.terrenos']}"> 
+	                <f:selectItems 
+	                		value="#{deporteMB.terrenos}"  
+	                      	var="t"  
+	                      	itemLabel="#{t.codigo}" 
+	                      	itemValue="#{t}"> 
+	                </f:selectItems>
+	                <!--<f:validateRequired></f:validateRequired>-->
+	            </h:selectManyListbox> 
+                </div> 
+                
+                <div> 
+		            <h:outputLabel for="numeroJugadores" value="#{msgs['deporte.label.numeroJugadores']}"><!--Número de jugadores: --></h:outputLabel> 
+		            <h:inputText id="numeroJugadores" value="#{deporteMB.nuevoDeporte.numeroJugadores}" styleClass="zonaEntradaDatos"
+		            			_validatorMensaje_="El número de jugadores debe estar comprendido entre 1 y 10">
+		            	<!--<f:validateLongRange minimum="1" maximum="10"></f:validateLongRange>-->
+		            </h:inputText> 
+                </div> 
+                
+                <div>
+	            <h:commandButton 
+	            	action="#{deporteMB.agregarDeporte}"  
+	                value="#{msgs['deporte.boton.validar']}"  
+	                styleClass="zonaEntradaDatos"> 
+	            </h:commandButton> 
+	            </div>     
+            </h:form> 
+        </ui:define> 
+    </ui:composition> 
+</html>

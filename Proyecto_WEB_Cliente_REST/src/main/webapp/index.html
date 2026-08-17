@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Página de demostración de un cliente web REST</title>
+<script type="text/javascript">
+	function getContenidoJSON()
+	{
+		//EXECUCIÓN DE LA CONSULTA GET
+		fetch("http://localhost:8080/Proyecto_REST/REST/DeportesTest", 
+				{
+					method : "GET"
+				})
+		//ESPERA DE LA RESPUESTA
+		.then(function(response) {
+			//PROCESAMIENTO DE LA RESPUESTA
+			if(response.ok) {
+				//SOLICITA LA RESPUESTA JSON PORQUE DIJIMOS  QUE EL MÉTODO DE RECURSO DEVUELVE JSON
+				response.json()
+				.then(function(json){
+					//PROCESAMIENTO DE LA REPONSE JSON PARA MOSTRAR EL RESULTADO EN HTML
+					console.log(json);
+				    var innerHTML="<ol>";
+				    for(var i=0;i<json.length;i++)
+			    	{
+				    	innerHTML+="<li>"+json[i].nombre+" "+json[i].numeroJugadores+" jugadores</li>";
+			    	}
+				    innerHTML+="</ol>";
+				    document.getElementById("divGetContenidoJSON").innerHTML=innerHTML;
+				});
+			} 
+			else {
+				console.log("La consulta devuelve un error con el código: " + response.status);
+			}
+		})
+		//GESTION DE ERRORES
+		.catch(function(error) {
+			console.log("Problema durante la ejecución de la cosulta: " + error.message);
+		});
+	}
+	
+	function enviarContenidoJSON()
+	{
+		//EJECUCIÓN DE LA CONSULTA POST
+		fetch("http://localhost:8080/Proyecto_REST/REST/DeportesTest", 
+					{
+						method:"POST",
+						headers: new Headers({
+							"Content-Type":"application/json"
+						}),
+						//FORMACIÓN DEL CUERPO DE LA CONSULTA EN FORMATO JSON TEXTO
+						body:JSON.stringify({
+												nombre:document.getElementById("nombre").value,
+												numeroJugadores:document.getElementById("numeroJugadores").value
+											})
+					})
+		//ESPERA DE LA RESPUESTA
+		.then(function(response) {
+			if(response.ok) {
+				//SOLICITUD DE LA RESPUESTA DE TEXTO (PORQUE DECIMOS QUE EL MÉTODO DE RECURSO DEVUELVE TEXTO)
+			    response.text()
+			    .then(function(text) {
+			    	//PROCESAMIENTO DE LA RESPUESTA DE TEXTO PARA VISUALIZAR EL RESULTADO EN HTML
+					document.getElementById("divResultadoPostContenidoJSON").innerText="Respuesta del servidor:"+ text;
+				});
+			} 
+			else {
+				console.log("La consulta devuelve un error con el código: " + response.status);
+			}
+		})
+		.catch(function(error) {
+			console.log("Problema durante la ejecución de la consulta: " + error.message);
+		});
+		return false;
+	}
+</script>
+</head>
+<body onload="getContenidoJSON()">
+	<h1>Una consulta GET que devuelve un contenido JSON</h1>
+	<div id="divGetContenidoJSON"></div>
+	<h1>Un formulario que permite enviar un contenido JSON</h1>
+	<form>
+		<div>
+			<label for="nombre">Nombre:</label><input type="text" id="nombre"/>
+		</div>
+		<div>
+			<label for="numeroJugadores">Número de jugadores:</label><input type="number" id="numeroJugadores"/>
+		</div>
+		<button onclick="return enviarContenidoJSON();">Enviar</button>
+		<div id="divResultadoenviarContenidoJSON"></div>
+	</form>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<web-app 
+  xmlns="https://jakarta.ee/xml/ns/jakartaee"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+  version="5.0">
+    <display-name>Proyecto_Servlet</display-name>
+     <welcome-file-list> 
+        <welcome-file>index.html</welcome-file> 
+        <welcome-file>index.htm</welcome-file> 
+        <welcome-file>index.jsp</welcome-file> 
+        <welcome-file>default.html</welcome-file> 
+        <welcome-file>default.htm</welcome-file> 
+        <welcome-file>default.jsp</welcome-file> 
+    </welcome-file-list> 
+    <context-param>
+    	<param-name>miEmpresa</param-name>
+    	<param-value>Complejo Deportivo SA</param-value>
+    </context-param>
+    <error-page> 
+	    <error-code>500</error-code> 
+	    <location>/paginaError500.html</location> 
+	</error-page>
+  	<session-config> 
+	    <cookie-config> 
+	        <comment>Identificador de sesión</comment> 
+	        <max-age>100</max-age> 
+	    </cookie-config> 
+	    <session-timeout>5</session-timeout>
+	</session-config>
+		
+<!--     <servlet> -->
+<!--     	<description>Mi primer servlet</description> -->
+<!--     	<display-name>MiServlet</display-name> -->
+<!--     	<servlet-name>MiServlet</servlet-name> -->
+<!--     	<servlet-class>fr.ediciones_eni.jakartaee.servlets.MiServlet</servlet-class> -->
+<!-- 			<init-param>  -->
+<!-- 		        <description>un argumnto</description>  -->
+<!-- 		        <param-name>autor</param-name>  -->
+<!-- 		        <param-value>Thierry</param-value>  -->
+<!-- 		    </init-param>  -->
+<!--     </servlet> -->
+<!--     <servlet-mapping> -->
+<!--     	<servlet-name>MiServlet</servlet-name> -->
+<!--     	<url-pattern>/MiServlet</url-pattern> -->
+<!--     </servlet-mapping>  -->
+<!--     <servlet> -->
+<!--     	<description> -->
+<!--     	</description> -->
+<!--     	<display-name>AgregarTerreno</display-name> -->
+<!--     	<servlet-name>AgregarTerreno</servlet-name> -->
+<!--     	<servlet-class>fr.ediciones_eni.jakartaee.servlets.AgregarTerreno</servlet-class> -->
+<!--     </servlet> -->
+<!--     <servlet-mapping> -->
+<!--     	<servlet-name>AgregarTerreno</servlet-name> -->
+<!--     	<url-pattern>/AgregarTerreno</url-pattern> -->
+<!--     </servlet-mapping> -->
+<!--     <servlet> -->
+<!--     	<description> -->
+<!--     	</description> -->
+<!--     	<display-name>ConfirmacionAgregarTerreno</display-name> -->
+<!--     	<servlet-name>ConfirmacionAgregarTerreno</servlet-name> -->
+<!--     	<servlet-class>fr.ediciones_eni.jakartaee.servlets.ConfirmacionAgregarTerreno</servlet-class> -->
+<!--     </servlet> -->
+<!--     <servlet-mapping> -->
+<!--     	<servlet-name>ConfirmacionAgregarTerreno</servlet-name> -->
+<!--     	<url-pattern>/ResumenNuevoTerreno</url-pattern> -->
+<!--     </servlet-mapping> -->
+<!--    <servlet> -->
+<!--     	<description> -->
+<!--     	</description> -->
+<!--     	<display-name>RedireccionAlFormularioAgregarTerreno</display-name> -->
+<!--     	<servlet-name>RedireccionAlFormularioAgregarTerreno</servlet-name> -->
+<!--     	<servlet-class>fr.ediciones_eni.jakartaee.servlets.RedireccionAlFormularioAgregarTerreno</servlet-class> -->
+<!--     </servlet> -->
+<!--     <servlet-mapping> -->
+<!--     	<servlet-name>RedireccionAlFormularioAgregarTerreno</servlet-name> -->
+<!--     	<url-pattern>/Redireccion</url-pattern> -->
+<!--     </servlet-mapping> -->
+<!--    <servlet> -->
+<!--     	<description> -->
+<!--     	</description> -->
+<!--     	<display-name>GestionDeErrores</display-name> -->
+<!--     	<servlet-name>GestionDeErrores</servlet-name> -->
+<!--     	<servlet-class>fr.ediciones_eni.jakartaee.servlets.GestionDeErrores</servlet-class> -->
+<!--     </servlet> -->
+<!--     <servlet-mapping> -->
+<!--     	<servlet-name>GestionDeErrores</servlet-name> -->
+<!--     	<url-pattern>/GestionDeErrores</url-pattern> -->
+<!--     </servlet-mapping> -->
+<!-- 	<servlet> -->
+<!--     	<description> -->
+<!--     	</description> -->
+<!--     	<display-name>UnServletAsincrono</display-name> -->
+<!--     	<servlet-name>UnServletAsincrono</servlet-name> -->
+<!--     	<servlet-class>fr.ediciones_eni.jakartaee.servlets.UnServletAsincrono</servlet-class> -->
+<!--     </servlet> -->
+<!--     <servlet-mapping> -->
+<!--     	<servlet-name>UnServletAsincrono</servlet-name> -->
+<!--     	<url-pattern>/UnServletAsincrono</url-pattern> -->
+<!--     </servlet-mapping> -->
+<!--     <servlet> -->
+<!--     	<description> -->
+<!--     	</description> -->
+<!--     	<display-name>CrearUnaCookie</display-name> -->
+<!--     	<servlet-name>CrearUnaCookie</servlet-name> -->
+<!--     	<servlet-class>fr.ediciones_eni.jakartaee.servlets.CrearUnaCookie</servlet-class> -->
+<!--     </servlet> -->
+<!--     <servlet-mapping> -->
+<!--     	<servlet-name>CrearUnaCookie</servlet-name> -->
+<!--     	<url-pattern>/CrearUnaCookie</url-pattern> -->
+<!--     </servlet-mapping> -->
+<!--    <servlet> -->
+<!--     	<description> -->
+<!--     	</description> -->
+<!--     	<display-name>LeerUnaCookie</display-name> -->
+<!--     	<servlet-name>LeerUnaCookie</servlet-name> -->
+<!--     	<servlet-class>fr.ediciones_eni.jakartaee.servlets.LeerUnaCookie</servlet-class> -->
+<!--     </servlet> -->
+<!--     <servlet-mapping> -->
+<!--     	<servlet-name>LeerUnaCookie</servlet-name> -->
+<!--     	<url-pattern>/LeerUnaCookie</url-pattern> -->
+<!--     </servlet-mapping> -->
+<!--    <servlet> -->
+<!--     	<description> -->
+<!--     	</description> -->
+<!--     	<display-name>CrearUnaSesion</display-name> -->
+<!--     	<servlet-name>CrearUnaSesion</servlet-name> -->
+<!--     	<servlet-class>fr.ediciones_eni.jakartaee.servlets.CrearUnaSesion</servlet-class> -->
+<!--     </servlet> -->
+<!--     <servlet-mapping> -->
+<!--     	<servlet-name>CrearUnaSesion</servlet-name> -->
+<!--     	<url-pattern>/CrearUnaSesion</url-pattern> -->
+<!--     </servlet-mapping> -->
+<!--    <filter>      -->
+<!--         <description>Filtro que permite hacer los  logs de acceso</description>  -->
+<!--         <filter-name>FiltroAcceso</filter-name>  -->
+<!--         <filter-class>fr.ediciones_eni.jakartaee.filtros.FiltroLogAcceso</filter-class>  -->
+<!--         <init-param> -->
+<!--             <description>un argumento</description>  -->
+<!--             <param-name>autor</param-name>  -->
+<!--             <param-value>Thierry</param-value>  -->
+<!--         </init-param>-->  -->
+<!--     </filter> -->
+<!--     <filter-mapping>  -->
+<!--         <filter-name>FiltroAcceso</filter-name>  -->
+<!--         <url-pattern>/*</url-pattern>  -->
+<!--         <servlet-name></servlet-name> -->
+<!--         <dispatcher>ERROR</dispatcher> -->
+<!--         <dispatcher>FORWARD</dispatcher> -->
+<!--         <dispatcher>INCLUDE</dispatcher> -->
+<!--         <dispatcher>REQUEST</dispatcher>  -->
+<!--     </filter-mapping> -->
+	<listener>
+		<listerner-class>fr.ediciones_eni.jakartaee.listeners.ApplicationListener</listerner-class>
+		<listerner-class>fr.ediciones_eni.jakartaee.listeners.SessionListener</listerner-class>
+		<listerner-class>fr.ediciones_eni.jakartaee.listeners.RequestListener</listerner-class>
+	</listener>
+	
+</web-app>

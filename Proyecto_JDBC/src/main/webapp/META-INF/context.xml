@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<Context> 
+    <!-- maxTotal: Número de conexiones máximo a la base de datos 
+presentes en el pool. -1 para ningún límite --> 
+ 
+    <!-- maxIdle: Número de conexiones máximo no utilizadas en el pool. -1 para ningún límite --> 
+ 
+    <!-- maxWaitMillis: Número  máximo de milisegundos de espera de una  
+conexión disponible antes de provocar una excepción. -1 para esperar indefinidamente--> 
+ 
+    <!-- username and password: cuenta de acceso MySQL  --> 
+ 
+    <!-- driverClassName: nombre de la clase del controlador que implementa 
+la interfaz java.sql.Driver --> 
+ 
+    <!-- url: la cadena de conexión--> 
+ 
+  <Resource  
+          name="jdbc/pool_bdd_jdbc"  
+          auth="Container"  
+          type="javax.sql.DataSource" 
+          maxTotal="100"  
+          maxIdle="30"  
+          maxWaitMillis="10000" 
+          username="mysqluser"  
+          password="Pa$$w0rd"  
+          driverClassName="com.mysql.cj.jdbc.Driver" 
+          url="jdbc:mysql://localhost/demo_jakarta?jdbcCompliantTruncation=false"/> 
+ 
+</Context>

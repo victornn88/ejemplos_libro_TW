@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config
+    xmlns="https://jakarta.ee/xml/ns/jakartaee"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
+    version="3.0">
+    <!--<managed-bean>
+    	<managed-bean-name>deporteMB</managed-bean-name>
+    	<managed-bean-class>fr.ediciones_eni.jakartaee.managedbeans.DeporteManagedBean</managed-bean-class>
+    	<managed-bean-scope>request</managed-bean-scope>
+    </managed-bean>-->
+    <!--<navigation-rule> 
+	    <from-view-id>/deporte.xhtml</from-view-id> 
+	    <navigation-case> 
+	        <from-outcome>ok</from-outcome> 
+	        <to-view-id>/succes.xhtml</to-view-id> 
+	    </navigation-case> 
+	</navigation-rule>-->
+    <application> 
+	    <resource-bundle> 
+	        <base-name>Mensajes</base-name> 
+	        <var>msgs</var> 
+	    </resource-bundle> 
+	</application>
+    
+</faces-config>

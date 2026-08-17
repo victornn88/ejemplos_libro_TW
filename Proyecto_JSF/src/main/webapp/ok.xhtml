@@ -1,0 +1,33 @@
+<!DOCTYPE html> 
+<html    xmlns="http://www.w3.org/1999/xhtml" 
+        xmlns:ui="http://java.sun.com/jsf/facelets" 
+        xmlns:c="http://java.sun.com/jsp/jstl/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:f="http://java.sun.com/jsf/core" > 
+    <ui:composition template="_template.xhtml"> 
+        <ui:define name="title"> 
+            Confirmación de la adición de un deporte 
+        </ui:define> 
+        <ui:define name="content"> 
+        	<div>
+        		<h:outputFormat value="#{msgs['deporte.confirmacion.creacion']}"> 
+				    <f:param value="#{deporteMB.nuevoDeporte.nombre}"></f:param> 
+				</h:outputFormat>
+        	</div>
+            <div>
+            	Nombre: #{deporteMB.nuevoDeporte.nombre} 
+            </div>
+            <div>     
+	            Terrenos permitidos: 
+	            <c:forEach 
+	                items="#{deporteMB.nuevoDeporte.terrenosCompatibles}"  
+	                var="terreno">
+	                #{terreno.codigo}
+	            </c:forEach> 
+            </div>
+            <div> 
+            	número de jugadores: #{deporteMB.nuevoDeporte.numeroJugadores}
+            </div> 
+        </ui:define> 
+    </ui:composition> 
+</html>

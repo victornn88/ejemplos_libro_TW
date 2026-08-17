@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+  version="5.0">
+	<display-name>Proyecto_JSP</display-name>
+<!-- 	<servlet> -->
+<!-- 		<description> -->
+<!-- 		</description> -->
+<!-- 		<display-name>AccesoPaginaProtegida</display-name> -->
+<!-- 		<servlet-name>AccesoPaginaProtegida</servlet-name> -->
+<!-- 		<servlet-class>fr.ediciones_eni.jakartaee.servlets.AccesoPaginaProtegida</servlet-class> -->
+<!-- 	</servlet> -->
+<!-- 	<servlet-mapping> -->
+<!-- 		<servlet-name>AccesoPaginaProtegida</servlet-name> -->
+<!-- 		<url-pattern>/AccesoPaginaProtegida</url-pattern> -->
+<!-- 	</servlet-mapping> -->
+<!-- 	<servlet> -->
+<!-- 		<description> -->
+<!-- 		</description> -->
+<!-- 		<display-name>ListarDeportesDisponibles</display-name> -->
+<!-- 		<servlet-name>ListarDeportesDisponibles</servlet-name> -->
+<!-- 		<servlet-class>fr.ediciones_eni.jakartaee.servlets.ListarDeportesDisponibles</servlet-class> -->
+<!-- 	</servlet> -->
+<!-- 	<servlet-mapping> -->
+<!-- 		<servlet-name>ListarDeportesDisponibles</servlet-name> -->
+<!-- 		<url-pattern>/ListarDeportesDisponibles</url-pattern> -->
+<!-- 	</servlet-mapping> -->
+<!-- 	<servlet> -->
+<!-- 		<description> -->
+<!-- 		</description> -->
+<!-- 		<display-name>Conectar</display-name> -->
+<!-- 		<servlet-name>Conectar</servlet-name> -->
+<!-- 		<servlet-class>fr.ediciones_eni.jakartaee.servlets.Conectar</servlet-class> -->
+<!-- 	</servlet> -->
+<!-- 	<servlet-mapping> -->
+<!-- 		<servlet-name>Conectar</servlet-name> -->
+<!-- 		<url-pattern>/Conectar</url-pattern> -->
+<!-- 	</servlet-mapping> -->
+<!-- 	<servlet> -->
+<!-- 		<description> -->
+<!-- 		</description> -->
+<!-- 		<display-name>PonerUnClienteEnSesion</display-name> -->
+<!-- 		<servlet-name>PonerUnClienteEnSesion</servlet-name> -->
+<!-- 		<servlet-class>fr.ediciones_eni.jakartaee.servlets.PonerUnClienteEnSesion</servlet-class> -->
+<!-- 	</servlet> -->
+<!-- 	<servlet-mapping> -->
+<!-- 		<servlet-name>PonerUnClienteEnSesion</servlet-name> -->
+<!-- 		<url-pattern>/PonerUnClienteEnSesion</url-pattern> -->
+<!-- 	</servlet-mapping> -->
+	<servlet> 
+	    <servlet-name>PaginaProtegida</servlet-name> 
+	    <jsp-file>/WEB-INF/jsp/paginaProtegida.jsp</jsp-file> 
+	</servlet>
+	<servlet> 
+	    <servlet-name>MostrarDeporte</servlet-name> 
+	    <jsp-file>/WEB-INF/jsp/PaginaMuestraDeportes.jsp</jsp-file> 
+	</servlet>
+	<welcome-file-list>
+		<welcome-file>index.html</welcome-file>
+		<welcome-file>index.htm</welcome-file>
+		<welcome-file>index.jsp</welcome-file>
+		<welcome-file>default.html</welcome-file>
+		<welcome-file>default.htm</welcome-file>
+		<welcome-file>default.jsp</welcome-file>
+	</welcome-file-list>
+</web-app>

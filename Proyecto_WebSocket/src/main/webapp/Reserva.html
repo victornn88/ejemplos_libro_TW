@@ -1,0 +1,38 @@
+<html>
+	<head>
+		<meta charset="UTF-8"/>
+		<title>Reserve ahora</title>
+		<script type="text/javascript">
+		
+		
+        function GestionWebSocket()
+        {
+           if ("WebSocket" in window)
+           {
+        	  var ws = new WebSocket("ws://localhost:8080/Proyecto_WebSocket/acceso");
+        	  
+        	  ws.onmessage = function (message) 
+              { 
+        		 document.getElementById("numeroVisitante").innerText=message.data;
+              };
+              ws.onopen = function(event)
+              { 
+            	  ws.send("Hola del servidor");
+              };
+              ws.onclose = function()
+              { 
+                 alert("Conexión cerrada."); 
+              };    
+           }         
+           else
+           {
+              alert("Los WebSockets no se soportan en su navegador.");
+           }
+        }
+		</script>
+		
+	</head>
+	<body onload="GestionWebSocket();">
+		<div id="numeroVisitante"></div>
+	</body>
+</html>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" 
+             xmlns="https://jakarta.ee/xml/ns/persistence" 
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+  https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"> 
+    <persistence-unit name="PU_JPA"> 
+    
+    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider> 
+         
+         <class>fr.ediciones_eni.jakartaee.modelos.Direccion</class> 
+         <class>fr.ediciones_eni.jakartaee.modelos.Carnet</class>
+         <class>fr.ediciones_eni.jakartaee.modelos.Cliente</class>
+         <class>fr.ediciones_eni.jakartaee.modelos.Mensaje</class>
+         <class>fr.ediciones_eni.jakartaee.modelos.Deporte</class>
+         <class>fr.ediciones_eni.jakartaee.modelos.Terreno</class>
+        
+         
+        <properties> 
+            <!-- PROPIEDADES ESTÁNDARES JPA --> 
+<!--             <property name="jakarta.persistence.jdbc.driver" value="com.mysql.jdbc.Driver"/>  -->
+<!--             <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost/demo_jakarta"/>  -->
+<!--             <property name="jakarta.persistence.jdbc.user" value="usuario_eni"/>  -->
+<!--             <property name="jakarta.persistence.jdbc.password" value="Pa$$w0rd"/>  -->
+                         
+    		<!-- PROPIEDADES ESPECIFICAS DE LA IMPLEMENTACIÓN HIBERNATE UTILIZADA -->             
+            <property name="hibernate.show_sql" value="true"/> 
+            <property name="hibernate.format_sql" value="true"/> 
+            <property name="hibernate.hbm2ddl.auto" value="update"/> 
+            <property name="hibernate.connection.datasource" value="java:comp/env/jdbc/pool_jpa"/>
+            
+        </properties> 
+    </persistence-unit> 
+</persistence>
